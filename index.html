@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptForge 3D</title>
+  <meta name="description" content="Describe a character or upload a photo, and get an animated 3D character you can export." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314121f'/%3E%3Cpath d='M32 10 52 21v22L32 54 12 43V21z' fill='none' stroke='%23ff7a59' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M32 32 52 21M32 32v22M32 32 12 21' stroke='%23ffc857' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel" id="panel">
+      <header class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>PromptForge <span>3D</span></h1>
+          <p>Say it. See it. Animate it.</p>
+        </div>
+        <span class="mode" id="mode" title="">…</span>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="describe" aria-selected="true">Describe</button>
+        <button role="tab" class="tab" data-tab="photo" aria-selected="false">Photo</button>
+        <button role="tab" class="tab" data-tab="tweak" aria-selected="false">Tweak</button>
+      </nav>
+
+      <section class="pane active" id="pane-describe">
+        <label class="lbl" for="prompt">Describe your character</label>
+        <textarea id="prompt" rows="4" placeholder="A short grumpy robot chef with a big moustache and a red apron"></textarea>
+        <div class="chips" id="examples"></div>
+        <div class="row">
+          <button class="btn primary" id="btnCreate">✨ Create character</button>
+          <button class="btn ghost" id="btnRandom" title="Surprise me">🎲</button>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-photo">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <img id="photoPreview" alt="" hidden />
+          <span id="dropText"><b>Drop a photo</b> or click to upload<br /><small>A selfie, a pet, a drawing, a toy…</small></span>
+        </label>
+        <input class="input" id="photoNote" placeholder="Optional note, e.g. make me a wizard" />
+        <button class="btn primary" id="btnPhoto" disabled>📸 Create from photo</button>
+      </section>
+
+      <section class="pane" id="pane-tweak">
+        <div id="tweaks"></div>
+      </section>
+
+      <section class="refine">
+        <label class="lbl" for="refine">Change something</label>
+        <form class="refine-row" id="refineForm">
+          <input class="input" id="refine" placeholder="Give her a cape and make the hat taller" autocomplete="off" />
+          <button class="btn" type="submit">Apply</button>
+        </form>
+      </section>
+
+      <section class="hd" id="hdBox">
+        <div class="hd-head"><b>HD mode</b><span class="badge" id="hdBadge">off</span></div>
+        <p class="muted" id="hdText">Sends the same description or photo to an AI 3D generator for a realistic, textured model.</p>
+        <div class="bar" id="hdBar" hidden><i></i></div>
+        <button class="btn" id="btnHD">Generate HD model</button>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <canvas id="view"></canvas>
+      <div class="card" id="card">
+        <h2 id="charName">…</h2>
+        <p id="charTag"></p>
+      </div>
+      <div class="status" id="status" hidden></div>
+      <div class="moves" id="moves" role="toolbar" aria-label="Animations"></div>
+      <div class="tools">
+        <button class="icon" id="btnSpin" title="Auto-rotate" aria-pressed="false">⟳</button>
+        <button class="icon" id="btnShot" title="Save picture">🖼</button>
+        <button class="icon" id="btnVideo" title="Record a turntable video">🎬</button>
+        <button class="icon" id="btnGLB" title="Export .glb (Blender, Unity, Unreal)">⬇ GLB</button>
+      </div>
+      <div class="view-switch" id="viewSwitch" hidden>
+        <button class="active" data-view="toon">Stylised</button>
+        <button data-view="hd">HD</button>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
