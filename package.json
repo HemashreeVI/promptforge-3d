@@ -12,10 +12,10 @@
   },
   "engines": { "node": ">=20" },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.6.0",
+    "@anthropic-ai/sdk": "^1.14.0",
     "dotenv": "^17.2.0",
     "express": "^5.1.0",
-    "three": "^0.180.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "vite": "^7.1.0"
